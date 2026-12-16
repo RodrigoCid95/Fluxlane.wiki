@@ -15,9 +15,9 @@ El proyecto `example` demuestra una aplicación con:
 ```json
 {
   "fxl": {
-    "mods": ["http", "sockets", "workers"],
+    "mods": ["http", "sockets", "workers", "cli"],
     "boot": "manual",
-    "resources": ["views", "data.db"],
+    "resources": ["views"],
     "loader": {
       ".sql": "text"
     },
@@ -112,3 +112,5 @@ Para una app con HTTP, sockets y workers:
 4. Monta Socket.IO sobre el `http` devuelto por `initHttpServer`.
 5. Comparte sesión en `HTTP.middlewares` y `WS.events.onBeforeConfig`.
 
+
+Para una app con MySQL, migraciones y purga, ver [[Base-de-datos]].

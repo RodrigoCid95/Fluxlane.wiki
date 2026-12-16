@@ -8,6 +8,7 @@ import 'fluxlane/server'
 import 'fluxlane/http'
 import 'fluxlane/sockets'
 import 'fluxlane/workers'
+import 'fluxlane/cli'
 ```
 
 El instalador crea `declarations.d.ts` con esos imports para habilitar decoradores, helpers y namespaces de tipos.
@@ -59,6 +60,13 @@ OMIT_AUTO
 SINGLE_PROCESS
 getFlag(name)
 getConfig(name)
+env(name, fallback)
+logger
+FluxError
+onBoot(hook)
+onReady(hook)
+onShutdown(hook)
+healthCheck(name, check)
 ```
 
 Decoradores comunes:
@@ -72,6 +80,11 @@ Decoradores comunes:
 @Middlewares(...)
 @Before(...)
 @After(...)
+@Validate(...)
+@Endpoint(...)
+@Listener(...)
+@CommandGroup(...)
+@Command(...)
 ```
 
 ## HTTP
@@ -85,6 +98,8 @@ FXLHTTP.Middleware
 FXLHTTP.Config
 Next
 ```
+
+Además de lo de Express, `req` tiene `id` y `signal`. Las opciones de `@Endpoint` son `FXLHTTP.EndpointOptions`.
 
 Ejemplo:
 
@@ -121,6 +136,17 @@ FXLWorkers.Middleware
 EmitToWorker
 EmitToWorkerOptions
 ```
+
+## CLI
+
+Usa:
+
+```ts
+FXLCli.Schema
+FXLCli.Args<typeof schema>
+```
+
+Para revisar los tipos al compilar, ver [[Pruebas]].
 
 ## Tipos propios
 

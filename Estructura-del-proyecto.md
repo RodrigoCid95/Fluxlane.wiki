@@ -19,10 +19,12 @@ Una aplicación Fluxlane típica se organiza así:
 │   │   ├── index.ts
 │   │   └── middlewares/
 │   │       └── index.ts
-│   └── workers/
-│       ├── index.ts
-│       └── middlewares/
-│           └── index.ts
+│   ├── workers/
+│   │   ├── index.ts
+│   │   └── middlewares/
+│   │       └── index.ts
+│   └── cli/
+│       └── index.ts
 ├── types/
 │   └── index.d.ts
 ├── declarations.d.ts
@@ -68,6 +70,7 @@ Contiene controladores por módulo:
 - `controllers/http`: rutas Express.
 - `controllers/sockets`: eventos Socket.IO.
 - `controllers/workers`: eventos atendidos por el worker.
+- `controllers/cli`: comandos de terminal (ver [[Comandos-CLI]]).
 
 Fluxlane importa todos los exports del `index.ts` correspondiente y registra las clases exportadas como controladores.
 

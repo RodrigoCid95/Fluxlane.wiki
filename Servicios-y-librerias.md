@@ -63,6 +63,9 @@ export class MiServicio {
 }
 ```
 
+Si el export es una función, se llama una vez; si es una clase, se instancia; si devuelve una promesa, la app espera a que
+esté lista antes de escuchar. Lo que abran se cierra con `onShutdown` (ver [[Ciclo-de-vida]]).
+
 Son una buena capa para recursos técnicos: base de datos, clientes de APIs, sistemas de archivos, colas, caches o loggers.
 
 ## Servicios y modelos

@@ -1,5 +1,10 @@
 # Instalación
 
+## Requisitos
+
+- Node 22.
+- `"experimentalDecorators": true` en `tsconfig.json`; sin eso, la compilación falla.
+
 Fluxlane se instala como dependencia de desarrollo del proyecto:
 
 ```bash
@@ -26,7 +31,7 @@ npm run init
 
 El instalador interactivo pregunta:
 
-- qué módulos usar: `http`, `sockets`, `workers`;
+- qué módulos usar: `http`, `sockets`, `workers`, `cli`;
 - el modo de arranque: `auto` o `manual`;
 - si se omite la automatización del framework;
 - si se agregan ajustes de VS Code.
@@ -40,11 +45,13 @@ services/index.ts
 controllers/http/index.ts
 controllers/sockets/index.ts
 controllers/workers/index.ts
+controllers/cli/index.ts
+main.ts          (arranque manual)
 declarations.d.ts
 tsconfig.json
 ```
 
-Si el proyecto solo usa un módulo, el controlador puede generarse como `controllers/http.ts`, `controllers/sockets.ts` o `controllers/workers.ts`. Si usa varios módulos, Fluxlane usa subdirectorios por tipo.
+Si el proyecto solo usa un módulo, el controlador puede generarse como `controllers/http.ts`, `controllers/sockets.ts`, `controllers/workers.ts` o `controllers/cli.ts`. Si usa varios módulos, Fluxlane usa subdirectorios por tipo. Los archivos que ya existan no se sobrescriben.
 
 ## Dependencias por módulo
 

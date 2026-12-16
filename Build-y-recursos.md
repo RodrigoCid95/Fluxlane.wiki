@@ -17,13 +17,16 @@ Estructura típica:
 ```text
 dist/
 ├── main.js
+├── app.js          (con http: createApp)
+├── cli.js          (con cli)
 ├── modules/
 │   ├── configs.js
 │   ├── libs.js
 │   ├── services.js
 │   ├── http.js
 │   ├── sockets.js
-│   └── workers.js
+│   ├── workers.js
+│   └── cli.js
 ├── package.json
 └── ...
 ```
@@ -37,17 +40,14 @@ Configura recursos en `package.json`:
 ```json
 {
   "fxl": {
-    "resources": ["views", "data.db"]
+    "resources": ["views"]
   }
 }
 ```
 
 Durante `fxl build`, Fluxlane copia cada recurso desde la raíz del proyecto al directorio de salida.
 
-En el ejemplo se copian:
-
-- `views`: plantillas Liquid.
-- `data.db`: base de datos SQLite.
+En el ejemplo se copia `views`, con las plantillas Liquid. No copies bases de datos: cada compilación las reemplazaría.
 
 ## Loaders
 

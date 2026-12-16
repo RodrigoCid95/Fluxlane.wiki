@@ -57,6 +57,11 @@ Con `@Namespace('chat')`, el cliente se conecta a:
 io('/chat')
 ```
 
+## Validación
+
+`@Validate` funciona como en HTTP, sobre `data` (ver [[Errores-y-validacion]]). También puedes declarar el
+evento con `@Listener`.
+
 ## Constructor
 
 Fluxlane instancia controladores socket con:
@@ -94,12 +99,17 @@ Si el cliente envía un acknowledgement, Fluxlane responde con:
 Si ocurre un error, responde:
 
 ```ts
-{ error: { message, stack } }
+{ error: { code, message, details } }
 ```
+
+Un `FluxError` con estado 4xx llega con su código, mensaje y detalles. Cualquier otro error es interno: en una compilación
+responde `FXL_INTERNAL` con «Error interno», sin traza, y el detalle queda en el registro.
 
 ## Middlewares
 
-Los middlewares pueden detener el pipeline devolviendo cualquier valor distinto de `undefined`. En `connect`, devolver `false` evita continuar con la conexión del controlador.
+Los middlewares pueden detener el pipeline devolviendo cualquier valor distinto de `undefined`. En `connect`, devolver `false` o lanzar un error desconecta al cliente.
+
+Los eventos que el cliente envíe mientras `connect` sigue en curso esperan y se atienden al aceptar la conexión; si se rechaza, se descartan. `disconnect` solo corre en conexiones aceptadas.
 
 ```ts
 export const verifySession: FXLSockets.Middleware = ({ socket }) => {

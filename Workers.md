@@ -75,6 +75,19 @@ Cuando el worker falla, Fluxlane rechaza la promesa con un `Error`. Algunos cód
 - `FXL_WORKER_TIMEOUT`: la petición excedió el timeout.
 - `FXL_WORKER_EXIT`: el proceso worker terminó.
 - `FXL_WORKER_DISCONNECT`: el proceso worker se desconectó.
+- `FXL_WORKER_UNAVAILABLE`: el proceso se está relanzando.
+
+El error que llega al proceso principal trae `message`, `stack` y `code`, no `details`.
+
+## Si el proceso muere
+
+Se relanza solo: la primera vez sin espera y, si vuelve a caer pronto, con esperas cada vez mayores, hasta 10 s. Las
+llamadas en curso fallan; repetirlas es decisión de la app.
+
+## Recursos
+
+Cada proceso carga sus propias bibliotecas y cierra las suyas con `onShutdown` (ver [[Ciclo-de-vida]]). Lo que un
+worker guarde en memoria no lo ve el proceso principal.
 
 ## `singleProcess`
 

@@ -13,16 +13,7 @@ export const HTTP: FXLHTTP.Config = {
   middlewares: [
     compression(),
     sessionMiddleware
-  ],
-  events: {
-    onError(err, req, res, next) {
-      if (err) {
-        res.status(500).json(err)
-      } else {
-        next()
-      }
-    }
-  }
+  ]
 }
 ```
 
@@ -35,6 +26,11 @@ Opciones principales:
 - `engineTemplates`: motor de plantillas.
 - `createServer`: función para crear un servidor personalizado.
 - `events`: hooks de configuración y error.
+- `bodyParser`: `{ json, text, raw }`. `json` y `text` están activos; `false` los quita.
+- `cors`: `true` o las opciones del paquete `cors`, que debe estar instalado.
+- `security`: cabeceras de seguridad (`contentTypeNosniff`, `frameguard`, `referrerPolicy`, `hsts`, `contentSecurityPolicy`, `hidePoweredBy`).
+- `dev`: `{ showExternalIp, interfaceNetwork }` para imprimir la IP de la red local.
+- `accessLog`, `health`, `shutdownTimeout`, `timeouts`: ver [[Produccion]].
 
 ## Vistas
 
@@ -76,6 +72,7 @@ Decoradores disponibles:
 - `@Delete(path?)`
 - `@All(path?)`
 - `@View(path?, options?)`
+- `@Endpoint(options)` (ver [[Errores-y-validacion]])
 
 Si omites `path`, Fluxlane usa `/${nombreDelMetodo}`.
 
@@ -107,7 +104,9 @@ public async logIn(req: FXLHTTP.Request, res: FXLHTTP.Response) {
 }
 ```
 
-El orden recomendado es declarar primero `@Before` o `@After` y después el decorador de ruta, como en el ejemplo. TypeScript evalúa los decoradores de método de abajo hacia arriba; así Fluxlane registra la ruta antes de agregar sus middlewares.
+El orden entre los decoradores de ruta y de middleware no importa. Varios `@Before` o `@After` de un método corren de
+arriba hacia abajo. El orden completo es: `before` de clase, `@Before`, validación, método, `after` de clase y
+`@After`. Si un método tiene `@Before`, `@After` o `@Validate` sin ruta, la app no arranca.
 
 ## Namespaces HTTP
 
@@ -123,3 +122,5 @@ export class UsersController {
 
 La ruta final será `/api/v1/users`.
 
+
+Los errores y las rutas que no existen responden en JSON: ver [[Errores-y-validacion]].

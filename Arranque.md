@@ -14,7 +14,8 @@ initWorkerServer(true)
 
 Después inicia HTTP y, si sockets está activo, monta Socket.IO sobre el servidor HTTP cuando ambos módulos existen.
 
-Este modo es cómodo para aplicaciones convencionales.
+Este modo es cómodo para aplicaciones convencionales. En cualquier modo, el servidor no escucha hasta que las bibliotecas
+asíncronas estén listas (ver [[Ciclo-de-vida]]).
 
 ## Arranque manual
 

@@ -22,6 +22,14 @@ fxl build
 
 Compila en modo producción y usa `dist` como salida por defecto.
 
+```bash
+fxl <grupo> <comando>
+```
+
+Ejecuta un comando del módulo `cli` (ver [[Comandos-CLI]]).
+
+Sin terminal interactiva no se hacen preguntas: si falta `fxl.mods` o `fxl.boot`, termina con error.
+
 ## Flags del CLI
 
 Puedes evitar preguntas pasando flags:
@@ -32,11 +40,12 @@ fxl --mods http,sockets,workers --boot manual --out-dir dist
 
 Disponibles:
 
-- `--mods` o `-m`: lista separada por comas. Valores: `http`, `sockets`, `workers`.
+- `--mods` o `-m`: lista separada por comas. Valores: `http`, `sockets`, `workers`, `cli`.
 - `--boot` o `-b`: `auto` o `manual`.
 - `--omit-auto` o `-oa`: activa `omitAuto`.
 - `--single-process` o `-sp`: activa `singleProcess`.
 - `--out-dir` o `-od`: directorio de salida.
+- `--typecheck`: revisa los tipos antes de compilar.
 
 ## Flags de la aplicación
 

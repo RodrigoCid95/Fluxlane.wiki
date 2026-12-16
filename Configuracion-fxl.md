@@ -7,13 +7,14 @@ Fluxlane lee la configuración desde el bloque `fxl` de `package.json`.
   "fxl": {
     "mods": ["http", "sockets", "workers"],
     "boot": "manual",
-    "resources": ["views", "data.db"],
+    "resources": ["views"],
     "loader": {
       ".sql": "text"
     },
     "omitAuto": false,
     "outDir": "dist",
-    "singleProcess": false
+    "singleProcess": false,
+    "typecheck": false
   }
 }
 ```
@@ -25,6 +26,9 @@ Lista de módulos activos:
 - `http`: compila y registra controladores HTTP.
 - `sockets`: compila y registra controladores Socket.IO.
 - `workers`: compila y registra controladores worker.
+- `cli`: compila los comandos de terminal.
+
+`mods` y `boot` son obligatorios cuando no hay terminal que responda preguntas.
 
 ## `boot`
 
@@ -40,7 +44,7 @@ El ejemplo usa `manual` para iniciar workers, HTTP y sockets en un orden explíc
 Archivos o carpetas que se copian al directorio de salida al compilar.
 
 ```json
-"resources": ["views", "data.db"]
+"resources": ["views"]
 ```
 
 Es útil para vistas, archivos estáticos, bases SQLite, plantillas, certificados o assets necesarios en runtime.
@@ -74,3 +78,7 @@ Directorio de salida. Por defecto:
 
 Afecta al módulo de workers. Si es `true`, los workers se ejecutan dentro del mismo proceso usando emitters internos. Si es `false`, Fluxlane crea un proceso hijo con `child_process.fork`.
 
+
+## `typecheck`
+
+Si es `true`, `fxl build` revisa los tipos antes de compilar (ver [[Pruebas]]).
